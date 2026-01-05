@@ -1,0 +1,2 @@
+# .dockerignore
+node_modules/       # 容器内会重新安装，无需复制本地依赖

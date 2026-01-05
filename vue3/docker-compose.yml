@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  # 后端服务（保留本地构建+关联仓库镜像）
+  ai-learning-platform-back:
+    build: ./ai-learning-platform-back # 本地构建上下文（后端代码目录）
+    image: suiz/ai-learning-platform-back:0.1 # 关键：指定仓库镜像标签
+    container_name: ai-learning-platform-back
+    ports:
+      - "8081:8081"
+    networks:
+      - ai-learning-platform-network
+    restart: unless-stopped
+
+  # 前端服务（同理，若需上传仓库可添加 image 字段）
+  ai-learning-platform-frontend:
+    build: ./ai-learning-platform-frontend
+    # 若前端也上传了仓库镜像，添加：image: 你的仓库地址/ai-learning-platform-frontend:0.1
+    container_name: ai-learning-platform-frontend
+    ports:
+      - "80:80"
+    networks:
+      - ai-learning-platform-network
+    depends_on:
+      - ai-learning-platform-back
+    restart: unless-stopped
+
+# 自定义网络配置
+networks:
+  ai-learning-platform-network:
+    driver: bridge

@@ -1,0 +1,6 @@
+ai-learning-platform-back/password_overrides.json
+password_overrides.json
+.env
+.env.*
+!.env.example
+!**/.env.example
